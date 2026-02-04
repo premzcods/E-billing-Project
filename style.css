@@ -1,0 +1,515 @@
+/* =========================================================
+   CSS VARIABLES
+========================================================= */
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1e40af;
+    --text-color: #1f2937;
+    --light-bg: #f3f4f6;
+    --white: #ffffff;
+    --border-color: #e5e7eb;
+    --danger-color: #dc2626;
+    --nav-height: 70px;
+}
+
+
+/* =========================================================
+   GLOBAL RESET & BASE STYLES
+========================================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    padding-top: var(--nav-height);
+}
+
+
+/* =========================================================
+   NAVIGATION BAR
+========================================================= */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: var(--nav-height);
+    padding: 0 5%;
+    background-color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary-color);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-btn {
+    position: relative;
+    padding: 5px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #6b7280;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    color: var(--primary-color);
+}
+
+.nav-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+.cta-btn {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.cta-btn:hover {
+    background-color: var(--secondary-color);
+}
+
+
+/* =========================================================
+   PAGE SECTIONS
+========================================================= */
+.page-section {
+    display: none;
+    min-height: calc(100vh - var(--nav-height));
+    padding: 40px 5%;
+    animation: fadeIn 0.5s ease;
+}
+
+.page-section.active-section {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* =========================================================
+   HERO / CONTENT SECTIONS
+========================================================= */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    margin-bottom: 40px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 0 auto 30px;
+    font-size: 1.2rem;
+    color: #6b7280;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn:hover {
+    background-color: var(--secondary-color);
+}
+
+.btn-secondary {
+    background-color: var(--white);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--light-bg);
+}
+
+
+/* =========================================================
+   GRIDS & CARDS
+========================================================= */
+.features-grid,
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.feature-card,
+.price-card {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.price {
+    margin: 20px 0;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+}
+
+.price span {
+    font-size: 1rem;
+    font-weight: 400;
+    color: #666;
+}
+
+
+/* =========================================================
+   DEMO / INVOICE CONTROLS
+========================================================= */
+.controls {
+    background-color: var(--white);
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.invoice-paper {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px;
+    background-color: var(--white);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+
+/* =========================================================
+   EDITABLE FIELDS
+========================================================= */
+[contenteditable="true"] {
+    min-width: 20px;
+    padding: 2px;
+    border: 1px dashed transparent;
+    display: inline-block;
+    transition: border 0.2s;
+}
+
+[contenteditable="true"]:hover {
+    border-color: #cbd5e1;
+    background-color: #f8fafc;
+}
+
+[contenteditable="true"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: #eff6ff;
+}
+
+
+/* =========================================================
+   INVOICE LAYOUT
+========================================================= */
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.invoice-title h1 {
+    font-size: 36px;
+    font-weight: 300;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #9ca3af;
+    margin-bottom: 8px;
+}
+
+.box-content {
+    padding: 15px;
+    background-color: #f9fafb;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+
+/* =========================================================
+   ITEMS TABLE
+========================================================= */
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.items-table th {
+    padding: 12px 10px;
+    font-size: 13px;
+    text-align: left;
+    color: var(--white);
+    background-color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.items-table th:nth-child(n+2),
+.items-table td:nth-child(n+2) {
+    text-align: right;
+}
+
+.items-table td {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    vertical-align: top;
+}
+
+.items-table input {
+    width: 100%;
+    padding: 5px;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    color: var(--text-color);
+    text-align: right;
+}
+
+.items-table td:first-child input {
+    text-align: left;
+}
+
+.items-table input:focus {
+    outline: none;
+    border-bottom: 1px solid var(--primary-color);
+}
+
+.items-table input[readonly] {
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #9ca3af;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    color: var(--danger-color);
+}
+
+
+/* =========================================================
+   TOTALS
+========================================================= */
+.totals-section {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 30px;
+}
+
+.totals-box {
+    width: 300px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.total-row:last-child {
+    margin-top: 10px;
+    padding-top: 15px;
+    font-size: 18px;
+    font-weight: 700;
+    border-top: 2px solid var(--text-color);
+    border-bottom: none;
+}
+
+.tax-select {
+    padding: 4px;
+    border-radius: 4px;
+    border: 1px solid #d1d5db;
+}
+
+.add-item-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+.invoice-footer {
+    margin-top: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.signature-line {
+    margin-top: 40px;
+    padding-top: 5px;
+    border-top: 1px solid var(--text-color);
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .invoice-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   PRINT STYLES (CRITICAL)
+========================================================= */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    nav,
+    .controls,
+    .add-item-container,
+    .delete-btn,
+    #home,
+    #about,
+    #service,
+    #pricing {
+        display: none !important;
+    }
+
+    #demo,
+    #demo * {
+        visibility: visible;
+    }
+
+    #demo {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .invoice-paper {
+        box-shadow: none !important;
+        border: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    input,
+    [contenteditable="true"] {
+        border: none !important;
+        background: transparent !important;
+        color: black !important;
+    }
+
+    .items-table th {
+        background-color: #cccccc !important;
+        color: black !important;
+        border: 1px solid black !important;
+    }
+
+    .items-table td {
+        border: 1px solid #ddd !important;
+    }
+
+    ::placeholder {
+        color: transparent;
+    }
+}

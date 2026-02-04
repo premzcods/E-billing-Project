@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billo - Indian GST Billing</title>
+    <!-- Link to external CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo" onclick="navigate('home')">📄Billo</div>
+        <div class="nav-links">
+            <a href="#" class="nav-btn active" onclick="navigate('home')">Home</a>
+            <a href="#" class="nav-btn" onclick="navigate('about')">About</a>
+            <a href="#" class="nav-btn" onclick="navigate('service')">Service</a>
+            <a href="#" class="nav-btn" onclick="navigate('pricing')">Pricing</a>
+            <a href="#" class="nav-btn" onclick="navigate('demo')">Demo</a>
+        </div>
+        <a href="#" class="cta-btn" onclick="navigate('demo')">Get Started</a>
+    </nav>
+
+    <!-- ================= HOME PAGE ================= -->
+    <section id="home" class="page-section active-section">
+        <div class="hero">
+            <h1>Simplified GST Billing for India</h1>
+            <p>Create professional, GST-compliant invoices in seconds. No software installation required. 100% Free and Secure.</p>
+            <a href="#" class="btn" onclick="navigate('demo')" style="font-size: 18px; padding: 15px 30px;">Create Invoice Now</a>
+        </div>
+        <h2 style="text-align: center; margin-bottom: 20px;">Why Choose Billo?</h2>
+        <div class="features-grid">
+            <div class="feature-card"><div style="font-size:40px;margin-bottom:10px;">💰</div><h3>GST Ready</h3><p>Automatic CGST, SGST, and IGST calculations.</p></div>
+            <div class="feature-card"><div style="font-size:40px;margin-bottom:10px;">🚀</div><h3>Fast & Easy</h3><p>Click, type, and print your bill in under 2 minutes.</p></div>
+            <div class="feature-card"><div style="font-size:40px;margin-bottom:10px;">🔒</div><h3>100% Private</h3><p>Data stays in your browser. We store nothing.</p></div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT PAGE ================= -->
+    <section id="about" class="page-section">
+        <h1>About Billo</h1>
+        <div style="margin-top:20px; line-height:1.6;">
+            <p>Billo simplifies accounting for small business owners and freelancers in India. We understand the complexity of managing GST invoices, HSN codes, and tax calculations. Our tool removes the headache by automating the math.</p>
+        </div>
+    </section>
+
+    <!-- ================= SERVICE PAGE ================= -->
+    <section id="service" class="page-section">
+        <h1>Our Services</h1>
+        <div class="features-grid" style="margin-top:30px;">
+            <div class="feature-card"><h3>📄 Invoice Generation</h3><p>Create unlimited GST invoices.</p></div>
+            <div class="feature-card"><h3>📊 Dashboard</h3><p>Track revenue and tax liabilities.</p></div>
+            <div class="feature-card"><h3>📥 PDF Export</h3><p>Download high-quality PDFs instantly.</p></div>
+        </div>
+    </section>
+
+    <!-- ================= PRICING PAGE ================= -->
+    <section id="pricing" class="page-section">
+        <h1 style="text-align: center;">Pricing</h1>
+        <div class="pricing-grid" style="margin-top:30px;">
+            <div class="price-card"><h3>Starter</h3><div class="price">₹0<span>/mo</span></div><p>5 Invoices/mo</p><br><a href="#" class="btn btn-secondary" onclick="navigate('demo')">Try Free</a></div>
+            <div class="price-card" style="border:2px solid var(--primary-color);"><h3>Pro</h3><div class="price">₹299<span>/mo</span></div><p>Unlimited</p><br><a href="#" class="btn">Subscribe</a></div>
+        </div>
+    </section>
+
+    <!-- ================= DEMO (INVOICE TOOL) PAGE ================= -->
+    <section id="demo" class="page-section">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="controls">
+                <div>
+                    <button class="btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+                    <button class="btn btn-secondary" onclick="resetForm()">🔄 Reset</button>
+                </div>
+                <div style="font-size: 12px; color: #666;">* Click on any text to edit directly</div>
+            </div>
+
+            <div class="invoice-paper" id="invoice">
+                <!-- Header -->
+                <div class="invoice-header">
+                    <div class="business-info">
+                        <h2 contenteditable="true">Your Company Name</h2>
+                        <p contenteditable="true">123, Business Park, Cyber City</p>
+                        <p contenteditable="true">Gurugram, Haryana - 122002</p>
+                        <p contenteditable="true">GSTIN: 06ABCDE1234F1Z5</p>
+                        <p contenteditable="true">Phone: +91 98765 43210</p>
+                    </div>
+                    <div class="invoice-title">
+                        <h1>TAX INVOICE</h1>
+                        <div style="display:flex; justify-content:flex-end; margin-top:5px;">
+                            <span style="font-weight:600; margin-right:10px;">Invoice #:</span>
+                            <span contenteditable="true">INV-001</span>
+                        </div>
+                        <div style="display:flex; justify-content:flex-end; margin-top:5px;">
+                            <span style="font-weight:600; margin-right:10px;">Date:</span>
+                            <span contenteditable="true" id="currentDate"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Addresses -->
+                <div class="grid-2">
+                    <div>
+                        <div class="section-title">Bill To</div>
+                        <div class="box-content">
+                            <p contenteditable="true" style="font-weight: bold;">Client Name</p>
+                            <p contenteditable="true">Client Address Line 1</p>
+                            <p contenteditable="true">City, State - Zip</p>
+                            <p contenteditable="true">GSTIN: 07XYZAB5678G2Z9</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="section-title">Transport Details</div>
+                        <div class="box-content">
+                            <div style="display:flex; justify-content:flex-start; margin-bottom:5px;">
+                                <span style="font-weight:600; margin-right:10px;">Vehicle:</span>
+                                <span contenteditable="true">HR-26-AB-1234</span>
+                            </div>
+                            <div style="display:flex; justify-content:flex-start; margin-bottom:5px;">
+                                <span style="font-weight:600; margin-right:10px;">Date:</span>
+                                <span contenteditable="true" id="supplyDate"></span>
+                            </div>
+                            <div style="display:flex; justify-content:flex-start;">
+                                <span style="font-weight:600; margin-right:10px;">Place:</span>
+                                <span contenteditable="true">Haryana</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Items Table -->
+                <table class="items-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 40%;">Description</th>
+                            <th style="width: 15%;">HSN</th>
+                            <th style="width: 15%;">Qty</th>
+                            <th style="width: 15%;">Rate (₹)</th>
+                            <th style="width: 15%;">Amount (₹)</th>
+                            <th style="width: 5%;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="items-body"></tbody>
+                </table>
+
+                <div class="add-item-container">
+                    <button class="btn btn-secondary" onclick="addItem()">+ Add Item</button>
+                </div>
+
+                <!-- Totals -->
+                <div class="totals-section">
+                    <div class="totals-box">
+                        <div class="total-row"><span>Taxable Amount:</span><span id="sub-total">₹0.00</span></div>
+                        <div class="total-row"><span>CGST (<span id="cgst-rate-display">9</span>%):</span><span id="cgst-amt">₹0.00</span></div>
+                        <div class="total-row"><span>SGST (<span id="sgst-rate-display">9</span>%):</span><span id="sgst-amt">₹0.00</span></div>
+                        <div class="total-row"><span>IGST (<span id="igst-rate-display">0</span>%):</span><span id="igst-amt">₹0.00</span></div>
+                        <div class="total-row"><span>Round Off:</span><span id="round-off">₹0.00</span></div>
+                        <div class="total-row"><span>Grand Total:</span><span id="grand-total">₹0.00</span></div>
+                        
+                        <div style="margin-top: 15px; font-size: 12px; text-align: right; border-top: 1px dashed #ccc; padding-top: 10px;">
+                            <label>Tax Mode: </label>
+                            <select id="tax-mode" class="tax-select" onchange="calculateTotals()">
+                                <option value="intra">Intra-State (CGST + SGST)</option>
+                                <option value="inter">Inter-State (IGST)</option>
+                            </select>
+                            &nbsp;
+                            <label>Tax %: </label>
+                            <select id="tax-rate" class="tax-select" onchange="calculateTotals()">
+                                <option value="0">0%</option>
+                                <option value="5">5%</option>
+                                <option value="12">12%</option>
+                                <option value="18" selected>18%</option>
+                                <option value="28">28%</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="invoice-footer">
+                    <div style="font-size: 12px; color: #6b7280;">
+                        <h4>Terms & Conditions</h4>
+                        <p contenteditable="true">1. Goods once sold will not be taken back.</p>
+                        <p contenteditable="true">2. Interest @18% p.a. will be charged on overdue payments.</p>
+                    </div>
+                    <div style="text-align: center; width: 150px;">
+                        <div class="signature-line">Authorized Signatory</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; border-top: 2px solid var(--primary-color); padding-top: 15px; font-size: 13px;">
+                    <strong>Bank Details:</strong>
+                    <span contenteditable="true">Bank Name: State Bank of India | A/C No: 1234567890 | IFSC: SBIN0001234</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Link to external JS -->
+    <script src="script.js"></script>
+</body>
+</html>
